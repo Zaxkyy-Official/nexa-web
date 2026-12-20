@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0A0D0C;
+    color: #F8FAFC;
+  }
+
+  section {
+    scroll-margin-top: 96px;
+  }
+}
+
+.nx-grid {
+  background-image:
+    linear-gradient(rgba(143, 211, 162, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 211, 162, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 80%);
+}
+
+/* Explicit glassmorphism so -webkit-backdrop-filter survives Safari & production builds */
+.nx-glass {
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  isolation: isolate;
+}
+
+.nx-glass-sm {
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  isolation: isolate;
+}
+
+/* Smooth mouse-following card spotlight without React re-renders */
+.nx-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.nx-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(143, 211, 162, 0.11),
+    transparent 65%
+  );
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nx-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Subtle ambient floating orb */
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.06);
+  }
+}
+
+.nx-orb {
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+/* Smooth gradient text shimmer */
+@keyframes textShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.nx-shimmer {
+  background: linear-gradient(110deg, #8FD3A2 0%, #D1FAE5 45%, #3A7D4E 70%, #8FD3A2 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 7s ease-in-out infinite;
+}
+
+/* Infinite smooth marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.nx-marquee:hover .nx-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .nx-orb,
+  .nx-shimmer,
+  .nx-marquee-track {
+    animation: none !important;
+  }
+}
